@@ -7197,7 +7197,7 @@
       const vocab = exShuf(lesson.vocab), P = lesson.practice || {};
       const vocabChoose = v => {
         const others = exShuf(lesson.vocab.filter(o => o.vi !== v.vi)).slice(0, 2).map(o => o.vi), opts = exShuf([v.vi].concat(others));
-        return { type: "choose", title: "Chọn đáp án đúng", bubble: v.word, bubbleSpeak: v.word, options: opts, answer: opts.indexOf(v.vi), say: v.word, explain: `${v.word} ${v.ipa || ""} = ${v.vi}` };
+        return { type: "choose", title: "Chọn đáp án đúng", bubble: v.word, bubbleSpeak: v.word, viOptions: true, options: opts, answer: opts.indexOf(v.vi), say: v.word, explain: `${v.word} ${v.ipa || ""} = ${v.vi}` };
       };
       const R_SHORT = [[3, 8], [3, 12], [2, 16]], R_LISTEN = [[3, 9], [3, 12], [2, 16]];
       // 1. chọn nghĩa từ vựng
@@ -7275,7 +7275,12 @@
         <div class="ex-main"><div class="ex-inner" id="ex-body"></div></div>
         <div class="ex-bottom" id="ex-bottom"></div>`;
     }
-    function exSpeak(t, slow) { speakEnglish(t, slow ? 0.7 : null); }
+    /* Phần Thực hành chỉ đọc tiếng Anh. Tên riêng như Hưng Yên trong câu tiếng Anh không tính là tiếng Việt */
+    function isVietnamese(t) {
+      const words = String(t || "").normalize("NFC").replace(/Hưng Yên|Phố Nối|Nội Bài|Việt Nam|Hà Nội/gi, "").match(/[A-Za-zÀ-ỹĐđ]+/g) || [];
+      return words.some(w => /[À-ỹĐđ]/.test(w));
+    }
+    function exSpeak(t, slow) { if (!isVietnamese(t)) speakEnglish(t, slow ? 0.7 : null); }
     function exBubbleHtml(it) {
       const sp = it.bubbleSpeak ? `<button type="button" class="ex-spk" aria-label="Nghe" onclick="exSpeak(this.dataset.t)" data-t="${escapeHTML(it.bubbleSpeak)}">${EX_ICON.spk}</button>` : "";
       return `<div class="ex-char"><div class="mascot" aria-hidden="true">${mascotSVG("")}</div><div class="ex-bubble">${sp}<span class="${it.bubbleSpeak ? "ex-dot" : ""}">${escapeHTML(it.bubble || "")}</span></div></div>`;
@@ -7315,7 +7320,7 @@
     function exSelect(i) {
       if (EX.state !== "ask") return; EX.sel = i;
       document.querySelectorAll(".ex-opt").forEach((b, k) => b.classList.toggle("sel", k === i));
-      const it = EX.items[EX.i]; exSpeak(it.options[i]); exSyncCheck();
+      const it = EX.items[EX.i]; if (!it.viOptions) exSpeak(it.options[i]); exSyncCheck();
     }
     function exHasAnswer() {
       const it = EX.items[EX.i];
