@@ -1150,6 +1150,16 @@
     .ex-dialog .btn { width: 100%; margin-bottom: 8px; }
     .path-pop .go.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.55); border-bottom-width: 4px; margin: 0 0 8px; font-size: 13.5px; padding: 9px; }
   </style>
+  <style>
+    /* Chừa chỗ cho nhãn "Powered by Netlify" ở góc dưới để không che nút (chỉ trên điện thoại, máy tính bảng) */
+    @media (max-width: 999px) {
+      html.has-badge body { padding-bottom: calc(var(--nav-height) + 84px); }
+      html.has-badge .bottom-nav { box-sizing: border-box; height: calc(var(--nav-height) + 52px); padding-bottom: 52px; }
+      html.has-badge .ex-bottom { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+      html.has-badge .toast { bottom: 140px; }
+    }
+  </style>
+  <script>if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("has-badge");</script>
 </head>
 <body>
 
