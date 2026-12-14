@@ -6735,14 +6735,28 @@
       return chunks;
     }
 
+    /* Điện thoại chỉ cho đọc khi lệnh chạy ngay trong lúc bấm, nên chỉ chờ khi phải ngắt câu đang đọc dở */
+    function startSpeech(run) {
+      const ss = window.speechSynthesis;
+      clearTimeout(speakTimer);
+      if (ss.speaking || ss.pending) { ss.cancel(); speakTimer = setTimeout(run, 80); }
+      else { ss.resume(); run(); }
+      warnInAppBrowser();
+    }
+
+    /* Trình duyệt nằm trong Zalo, Facebook... thường không phát được giọng đọc */
+    function warnInAppBrowser() {
+      if (/Zalo|FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(navigator.userAgent) && typeof showToast === "function")
+        showToast("Nếu không nghe được, hãy mở link bằng Chrome hoặc Safari.");
+    }
+
     function speakText(text, customRate = null) {
       if (!("speechSynthesis" in window)) {
-        if (typeof showToast === "function") showToast("Trình duyệt này chưa hỗ trợ đọc giọng nói tự động.");
+        if (typeof showToast === "function") showToast("Không đọc được ở đây. Hãy mở link bằng Chrome hoặc Safari.");
         return;
       }
 
-      clearTimeout(speakTimer);
-      window.speechSynthesis.cancel();
+            
 
       const cleanText = cleanTextForSpeech(text);
       if (!cleanText) return;
@@ -6758,7 +6772,7 @@
       const voice = getBestNativeVoice(accent);
       const chunks = splitIntoNaturalChunks(cleanText);
 
-      speakTimer = setTimeout(() => {
+      startSpeech(() => {
         chunks.forEach((chunk, index) => {
           const utter = new SpeechSynthesisUtterance(chunk);
           if (voice) utter.voice = voice;
@@ -6774,14 +6788,19 @@
           utter.volume = 1.0;
 
           utter.onerror = (e) => {
-            if (e.error !== "interrupted" && e.error !== "canceled" && typeof showToast === "function") {
+            if (e.error !== "interrupted" && e.error !== "canceled" && utter.voice) {
+              // giọng đã chọn không chạy trên máy này: đọc lại bằng giọng mặc định
+              const again = new SpeechSynthesisUtterance(chunk);
+              again.lang = accent; again.rate = utter.rate;
+              window.speechSynthesis.speak(again);
+            } else if (e.error !== "interrupted" && e.error !== "canceled" && typeof showToast === "function") {
               showToast("Không thể phát âm thanh lúc này, hãy thử bấm lại.");
             }
           };
 
           window.speechSynthesis.speak(utter);
         });
-      }, 30);
+      });
     }
 
     function speakEnglish(text, customRate = null) {
@@ -7972,9 +7991,7 @@
         showToast("Trình duyệt này chưa hỗ trợ đọc giọng nói tự động.");
         return;
       }
-      clearTimeout(speakTimer);
-      window.speechSynthesis.cancel();
-
+      
       const dialogueLines = found.lesson.dialogue;
       let idx = 0;
       const accentEl = document.getElementById("voice-accent");
@@ -8022,7 +8039,7 @@
         });
       }
 
-      speakTimer = setTimeout(speakNextLine, 30);
+      startSpeech(speakNextLine);
     }
 
     // Xử lý luyện tập trong bài
