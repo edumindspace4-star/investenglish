@@ -6696,6 +6696,8 @@
         if (manual) return manual;
       }
 
+      if (IS_IOS) return null;
+
       const priorityList = PREFERRED_VOICES[accent] || PREFERRED_VOICES["en-US"];
       for (const name of priorityList) {
         const found = availableVoices.find(
@@ -6746,7 +6748,12 @@
     }
 
     /* Điện thoại chỉ cho đọc khi lệnh chạy ngay trong lúc bấm, nên chỉ chờ khi phải ngắt câu đang đọc dở */
+    const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    /* iPhone: "playback" = vẫn có tiếng khi máy để im lặng; "auto" = chế độ thường, dùng khi ghi âm */
+    function setAudioMode(mode) { try { if (navigator.audioSession) navigator.audioSession.type = mode; } catch (e) {} }
+
     function startSpeech(run) {
+      setAudioMode("playback");
       const ss = window.speechSynthesis;
       clearTimeout(speakTimer);
       if (ss.speaking || ss.pending) { ss.cancel(); speakTimer = setTimeout(run, 80); }
@@ -6860,7 +6867,7 @@
 
       if (!isRecording) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          setAudioMode("auto"); const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           mediaRecorder = new MediaRecorder(stream);
           audioChunks = [];
           mediaRecorder.ondataavailable = e => {
@@ -7620,7 +7627,7 @@
     function rpManual(code) {
       const res = document.getElementById("rp-res");
       try {
-        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        setAudioMode("auto"); navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
           const chunks = [], mr = new MediaRecorder(stream);
           mr.ondataavailable = e => chunks.push(e.data);
           mr.onstop = () => {
@@ -7659,7 +7666,7 @@
         else rpManual(e.error);
       };
       r.onend = () => { mic.disabled = false; mic.textContent = "🎤 Nói lại"; };
-      try { r.start(); } catch (e) { rpManual(""); }
+      setAudioMode("auto"); try { r.start(); } catch (e) { rpManual(""); }
     }
 
     /* Tách phần ngữ pháp thành các gạch đầu dòng: mỗi câu / mỗi cấu trúc một dòng, ❌ và ✅ tách riêng */
