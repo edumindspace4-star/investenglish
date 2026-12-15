@@ -7925,10 +7925,13 @@
       if (id === "L1_6") {
         const grid = arr => `<div class="basic-grid">${arr.join("")}</div>`;
         const times = [
-          ["9:00", "nine o'clock", "9 giờ đúng"], ["9:05", "nine oh five", "9 giờ 5 phút"],
-          ["9:15", "nine fifteen", "9 giờ 15"], ["9:30", "nine thirty", "9 giờ 30"],
-          ["9:45", "nine forty-five", "9 giờ 45"], ["12:00", "twelve noon", "12 giờ trưa"],
-          ["15:30", "three thirty p.m.", "3 giờ 30 chiều"]
+          ["7:00", "seven o'clock", "7 giờ đúng"],
+          ["8:05", "eight oh five", "8 giờ 5 phút"],
+          ["10:15", "ten fifteen", "10 giờ 15"],
+          ["2:30", "two thirty", "2 giờ 30"],
+          ["4:45", "four forty-five", "4 giờ 45"],
+          ["11:20", "eleven twenty", "11 giờ 20"],
+          ["17:50", "five fifty p.m.", "5 giờ 50 chiều"]
         ];
         return refCard("Thứ, tháng và cách đọc giờ (bấm vào để nghe)",
           `<div class="basic-h">Các thứ trong tuần</div>` +
@@ -7940,9 +7943,9 @@
           grid(times.map(([t, w, vi]) => basicItem(t, w, "", vi, "", w))) +
           refList([
             `Ngày tháng: <em>14 December</em> đọc là <em>the fourteenth of December</em>.`,
-            `Đọc giờ rồi đọc phút: 9:20 là <em>nine twenty</em>.`,
-            `Phút từ 01 đến 09 thêm “oh”: 9:05 là <em>nine oh five</em>.`,
-            `Giờ tròn thêm o'clock: 9:00 là <em>nine o'clock</em>.`,
+            `Đọc giờ rồi đọc phút: 6:25 là <em>six twenty-five</em>.`,
+            `Phút từ 01 đến 09 thêm “oh”: 3:08 là <em>three oh eight</em>.`,
+            `Giờ tròn thêm o'clock: 1:00 là <em>one o'clock</em>.`,
             `Dùng a.m. cho giờ trước 12 giờ trưa, p.m. cho giờ sau 12 giờ trưa: 3 p.m. là 15:00.`,
             `12 giờ trưa nói <em>noon</em>, 12 giờ đêm nói <em>midnight</em> để tránh nhầm a.m. và p.m.`,
             `Lịch trình có thể ghi giờ 24 (14:30 đọc là <em>fourteen thirty</em>), hãy hỏi lại nếu chưa chắc.`
