@@ -7847,11 +7847,16 @@
           `<div class="basic-h">Số chục (đuôi -ty, nhấn âm đầu)</div>` +
           grid(small.slice(20).concat(BASIC_NUM_TENS.map(([n, w, ipa]) => basicItem(String(n), w, ipa, "", "", w)))) +
           `<div class="basic-h">Số lớn</div>` + grid(big) +
-          `<div class="basic-h">Số thứ tự (tầng, lần, ngày)</div>` +
-          grid(BASIC_ORDINALS.map(([n, w, ipa]) => basicItem(n, w, ipa, "", "", w))) +
+          `<div class="basic-h">Cách nói số có 2 chữ số</div>` +
+          `<div class="basic-tip">Nói <strong>số chục</strong> trước, rồi đến <strong>số lẻ</strong>. Ví dụ: 31 = thirty + one.</div>` +
+          grid([["31","thirty-one"],["45","forty-five"],["67","sixty-seven"],["99","ninety-nine"]].map(([n, w]) => basicItem(n, w, "", "", "", w))) +
+          `<div class="basic-h">Cách nói số trăm</div>` +
+          `<div class="basic-tip">Nói <strong>số trăm</strong> + <strong>and</strong> + phần còn lại. “one hundred” thường nói gọn là <strong>“a hundred”</strong>. “hundred” không thêm s: two hundred.</div>` +
+          grid([["100","a hundred"],["105","a hundred and five"],["125","a hundred and twenty-five"],["250","two hundred and fifty"]].map(([n, w]) => basicItem(n, w, "", "", "", w))) +
+          `<div class="basic-h">Nói nhanh như người bản xứ (giá tiền, số phòng)</div>` +
+          grid([["105","one oh five"],["125","one twenty-five"],["250","two fifty"],["999","nine ninety-nine"]].map(([n, w]) => basicItem(n, w, "", "", "", w))) +
           `<div class="basic-h">Cách đọc thường gặp</div>` +
           refList([
-            `125 đọc là <em>one hundred and twenty-five</em> (người Mỹ thường bỏ “and”).`,
             `2,500 đọc là <em>two thousand five hundred</em>.`,
             `3.5 đọc là <em>three point five</em>.`,
             `25% đọc là <em>twenty-five percent</em>.`,
