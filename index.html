@@ -8805,19 +8805,19 @@
 
         ${lessonRefTables(lesson.id)}
 
-        <!-- 4. MẪU CÂU DÙNG NGAY -->
+        <!-- 4. ĐIỂM NGỮ PHÁP TRỌNG TÂM -->
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:12px;">4. Mẫu câu "dùng ngay" theo mức độ trang trọng</h3>
-          ${phrasesHtml}
-        </div>
-
-        <!-- 5. MỘT ĐIỂM NGỮ PHÁP DUY NHẤT -->
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:8px;">5. Điểm ngữ pháp trọng tâm: ${escapeHTML(lesson.grammar.title)}</h3>
+          <h3 class="card-title" style="margin-bottom:8px;">4. Điểm ngữ pháp trọng tâm: ${escapeHTML(lesson.grammar.title)}</h3>
           <div style="margin-bottom:10px;">${grammarListHtml(lesson.grammar.explanation)}</div>
           <div style="background:var(--gold-bg); padding:12px 14px; border-radius:var(--radius-sm); font-size:14.5px;">
             ${grammarListHtml(lesson.grammar.commonMistake)}
           </div>
+        </div>
+
+        <!-- 5. MẪU CÂU DÙNG NGAY -->
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:12px;">5. Mẫu câu "dùng ngay" theo mức độ trang trọng</h3>
+          ${phrasesHtml}
         </div>
 
         <!-- 6. MẸO PHÁT ÂM THEO LỖI NGƯỜI VIỆT -->
